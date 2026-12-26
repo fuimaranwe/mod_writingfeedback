@@ -1,0 +1,6 @@
+{{!
+    @template mod_writingfeedback/index
+    Activity links. Example: {"activities": [{"name": "Practice", "url": "#"}]}
+}}
+<h2>{{#str}}modulenameplural, writingfeedback{{/str}}</h2>
+<ul>{{#activities}}<li><a href="{{url}}">{{name}}</a></li>{{/activities}}</ul>

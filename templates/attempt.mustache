@@ -1,0 +1,19 @@
+{{!
+    @template mod_writingfeedback/attempt
+    Escaped essay and sanitized feedback. Example: {"id": 1, "essay": "My essay", "wordcount": 2}
+}}
+<article class="sf-card mb-3" data-attemptid="{{id}}">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+        <h3 class="h5">{{#str}}attempt, writingfeedback, {{id}}{{/str}}</h3>
+        <span class="text-muted small">{{date}} · {{statuslabel}}</span>
+    </div>
+    {{#studentname}}<p class="fw-bold">{{studentname}}</p>{{/studentname}}
+    <p>{{#str}}wordcount, writingfeedback{{/str}}: {{wordcount}}</p>
+    {{#sourceattemptid}}<p>{{#str}}revisionof, writingfeedback, {{sourceattemptid}}{{/str}}</p>{{/sourceattemptid}}
+    {{#error}}<p class="alert alert-warning">{{error}}</p>{{/error}}
+    <details><summary>{{#str}}essay, writingfeedback{{/str}}</summary><p class="wf-essay mt-2">{{essay}}</p></details>
+    {{#feedback}}<section class="sf-feedback mt-3"><h4 class="h5">{{#str}}feedback, writingfeedback{{/str}}</h4>{{{feedback}}}</section>{{/feedback}}
+    {{#canretry}}<button class="btn btn-outline-primary mt-3" type="button" data-action="retry" data-id="{{id}}">{{#str}}retry, writingfeedback{{/str}}</button>{{/canretry}}
+    {{#canrevise}}<button class="btn btn-outline-secondary mt-3" type="button" data-action="revise" data-id="{{id}}">{{#str}}revise, writingfeedback{{/str}}</button>{{/canrevise}}
+    {{#deleteurl}}<a class="btn btn-outline-danger mt-3" href="{{deleteurl}}" aria-label="{{#str}}deleteattemptlabel, writingfeedback, {{id}}{{/str}}">{{#str}}deleteattempt, writingfeedback{{/str}}</a>{{/deleteurl}}
+</article>

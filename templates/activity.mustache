@@ -1,0 +1,46 @@
+{{!
+    @template mod_writingfeedback/activity
+    Essay editor and history. Example: {"cmid": 1, "cansubmit": true}
+}}
+<div class="writingfeedback" data-region="writingfeedback" data-cmid="{{cmid}}">
+    {{#reporturl}}<p class="text-end"><a class="btn btn-outline-primary" href="{{reporturl}}">{{#str}}report, writingfeedback{{/str}}</a></p>{{/reporturl}}
+    <section class="sf-card mb-4" aria-labelledby="wf-instructions">
+        <h2 id="wf-instructions" class="h4">{{#str}}instructions, writingfeedback{{/str}}</h2>
+        <div>{{{instructions}}}</div>
+        <p class="text-muted mt-3">{{timing}}</p>
+    </section>
+    {{#keymissing}}<p class="alert alert-warning">{{#str}}keymissing, writingfeedback{{/str}}</p>{{/keymissing}}
+    {{#cansubmit}}
+    <section class="sf-card mb-4" aria-labelledby="wf-essay-label">
+        <p class="small text-muted">{{#str}}disclosure, writingfeedback{{/str}}</p>
+        <p data-region="remaining"></p>
+        <p data-region="timer" role="timer" aria-label="{{#str}}timeleft, writingfeedback{{/str}}"></p>
+        <div data-region="error" class="alert alert-danger" role="alert" hidden></div>
+        <p data-region="expiry" class="alert alert-warning" hidden>{{#str}}timeexpired, writingfeedback{{/str}}</p>
+        <label id="wf-essay-label" for="wf-essay" class="h4">{{#str}}essay, writingfeedback{{/str}}</label>
+        <textarea id="wf-essay" data-region="essay" class="form-control wf-editor" rows="16" readonly
+            aria-describedby="wf-count wf-save-status"></textarea>
+        <p id="wf-count" class="mt-2"><span>{{#str}}wordcount, writingfeedback{{/str}}: </span><span data-region="wordcount">0</span>
+            · {{#str}}wordrange, writingfeedback{{/str}}: <span data-region="wordrange"></span></p>
+        <p id="wf-save-status" data-region="savestatus" role="status" aria-live="polite"></p>
+        <div data-region="recovery" hidden>
+            <p class="alert alert-warning">{{#str}}unsavedexpired, writingfeedback{{/str}}</p>
+            <details><summary>{{#str}}savedessay, writingfeedback{{/str}}</summary><pre data-region="savedessay" class="wf-essay"></pre></details>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" data-action="start">{{#str}}startwriting, writingfeedback{{/str}}</button>
+            <button type="button" class="btn btn-outline-primary" data-action="save" disabled>{{#str}}savedraft, writingfeedback{{/str}}</button>
+            <button type="button" class="btn btn-primary" data-action="submit" disabled>{{#str}}getfeedback, writingfeedback{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" data-action="restart" disabled>{{#str}}restartdraft, writingfeedback{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" data-action="reload">{{#str}}reloaddraft, writingfeedback{{/str}}</button>
+        </div>
+    </section>
+    {{/cansubmit}}
+    <div data-region="result" aria-live="polite"></div>
+    <section aria-labelledby="wf-history">
+        <h2 id="wf-history" class="h4">{{#str}}history, writingfeedback{{/str}}</h2>
+        <div data-region="history">{{#attempts}}{{> mod_writingfeedback/attempt}}{{/attempts}}
+            {{^hasattempts}}<p data-region="emptyhistory">{{#str}}noattempts, writingfeedback{{/str}}</p>{{/hasattempts}}</div>
+        <div data-region="pagination">{{{pagination}}}</div>
+    </section>
+</div>

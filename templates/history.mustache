@@ -1,0 +1,6 @@
+{{!
+    @template mod_writingfeedback/history
+    Student history. Example: {"attempts": [], "hasattempts": false}
+}}
+{{#attempts}}{{> mod_writingfeedback/attempt}}{{/attempts}}
+{{^hasattempts}}<p class="text-muted">{{#str}}noattempts, writingfeedback{{/str}}</p>{{/hasattempts}}

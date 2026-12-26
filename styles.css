@@ -1,0 +1,28 @@
+.writingfeedback {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.writingfeedback .sf-card {
+    padding: 1.5rem;
+    border: 1px solid var(--bs-border-color, #d8dce2);
+    border-radius: .75rem;
+    background: var(--bs-body-bg, #fff);
+}
+.writingfeedback .wf-essay {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+.writingfeedback .wf-editor {
+    line-height: 1.65;
+    resize: vertical;
+    min-height: 16rem;
+}
+.writingfeedback [hidden] {
+    display: none;
+}
+.writingfeedback [role="timer"] {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
